@@ -1,13 +1,12 @@
-import{test,expect}from '@playwright/test';
+import { test, expect } from '@playwright/test';
+import { PlaywrightPracticePage } from './pages/PlaywrightPracticePage';
 
 test('Newtab', async ({ page }) => {
-  await page.goto('https://testautomationpractice.blogspot.com/p/playwrightpractice.html');
+  const practicePage = new PlaywrightPracticePage(page);
+  await practicePage.open();
 
-  const newTabPromise = page.context().waitForEvent('page');
+  const newTab = await practicePage.openNewTab();
 
-  await page.click('button[onclick="myFunction()"]');
-
-  const newTab = await newTabPromise;
   await newTab.waitForLoadState();
 
   await expect(newTab).toHaveURL('https://www.pavantestingtools.com/');

@@ -1,12 +1,11 @@
-import{test,expect}from '@playwright/test';
+import { test, expect } from '@playwright/test';
+import { PlaywrightPracticePage } from './pages/PlaywrightPracticePage';
 
 test('Newtab', async ({ page }) => {
-  await page.goto('https://testautomationpractice.blogspot.com/p/playwrightpractice.html');
+  const practicePage = new PlaywrightPracticePage(page);
+  await practicePage.open();
 
-  const popupPromise = page.context().waitForEvent('page');
-    await page.click('button[onclick="return popup()"]');
-
-  const popup = await popupPromise;
+  const popup = await practicePage.openPopup();
   await popup.waitForLoadState();
   await expect(popup).toHaveURL('https://www.selenium.dev/');
   await popup.waitForEvent('close');

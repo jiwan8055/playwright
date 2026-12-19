@@ -1,17 +1,18 @@
-import{test,expect} from '@playwright/test';
+import { test, expect } from '@playwright/test';
+import { PlaywrightPracticePage } from './pages/PlaywrightPracticePage';
 
 test('Shadow DOM', async ({ page }) => {
-  await page.goto('https://testautomationpractice.blogspot.com/p/playwrightpractice.html');
+  const practicePage = new PlaywrightPracticePage(page);
+  await practicePage.open();
 
-  await page.getByText('ShadowDOM').scrollIntoViewIfNeeded();
+  await practicePage.scrollToShadowDom();
 
-  await page.locator('#shadow_host input[type="text"]').fill('Playwright');
-  await expect(await page.locator('#shadow_host input[type="text"]').evaluate((input: HTMLInputElement) => input.value)).toBe('Playwright');
+  await practicePage.fillShadowText('Playwright');
+  await expect(await practicePage.shadowTextValue()).toBe('Playwright');
 
-  await page.locator('#shadow_host input[type="checkbox"]').check();
-  await expect(await page.locator('#shadow_host input[type="checkbox"]').evaluate((input: HTMLInputElement) => input.checked)).toBe(true);
+  await practicePage.checkShadowCheckbox();
+  await expect(await practicePage.shadowCheckboxIsChecked()).toBe(true);
 
-  await page.setInputFiles('#shadow_host input[type="file"]', 'testData/Upload.jpg');
-  await expect(await page.locator('#shadow_host input[type="file"]').evaluate((input: HTMLInputElement) => input.files?.length)).toBe(1);
-
+  await practicePage.uploadShadowFile('testData/Upload.jpg');
+  await expect(await practicePage.shadowFileCount()).toBe(1);
 })

@@ -1,38 +1,18 @@
 import { test, expect } from '@playwright/test';
+import { DemoBlazePage } from './pages/DemoBlazePage';
 
-  test('Locators', async ({ page }) => {
-    await page.goto('https://www.demoblaze.com/');
-    await page.click('//a[@id="login2"]');
+test('Locators', async ({ page }) => {
+    const demoBlazePage = new DemoBlazePage(page);
 
-    await page.isDisabled("(//*[text()='Log in'])[1]");
+    await demoBlazePage.open();
+    await demoBlazePage.openLoginForm();
 
-    await page.locator('//input[@id="loginusername"]').fill("12abc");
+    await demoBlazePage.isLoginButtonDisabled();
 
-    await page.locator('//input[@id="loginpassword"]').fill("test@123");
+    await demoBlazePage.login('12abc', 'test@123');
 
-    await page.click('//*[@onclick="logIn()"]');
-
-    //const logoutLink = await page.locator('//*[@id="logout2"]');
-
-    //await expect (logoutLink).toBeVisible();
-
-    await page.click('(//*[@class="card-img-top img-fluid"])[1]');
-
-    const addToCart = await page.locator('//*[@onclick="addToCart(1)"]');
-
-    await expect (addToCart).toBeVisible();
-
-    await page.click('//*[@onclick="addToCart(1)"]');
-
-    page.on('dialog',dialog => dialog.accept());
-
-    await page.close();
-
-
-
-
-
-
-
-  
-  })
+    await demoBlazePage.openFirstProduct();
+    await expect(demoBlazePage.addToCartButtonLocator()).toBeVisible();
+    await demoBlazePage.addFirstProductToCart();
+    await demoBlazePage.close();
+});

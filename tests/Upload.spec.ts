@@ -1,21 +1,21 @@
 import { test, expect } from '@playwright/test';
+import { PlaywrightPracticePage } from './pages/PlaywrightPracticePage';
 
 test('Upload', async ({ page }) => {
-  await page.goto('https://testautomationpractice.blogspot.com/p/playwrightpractice.html');
+  const practicePage = new PlaywrightPracticePage(page);
+  await practicePage.open();
 
   // Upload single file
-  await page.setInputFiles('input[type="file"]', 'testData/Upload.jpg');
+  await practicePage.uploadSingleFile('testData/Upload.jpg');
 
   // Upload multiple files
-  await page.setInputFiles('input[Id="multipleFilesInput"]', ['testData/Upload.jpg', 'testData/Upload1.jpg']);
+  await practicePage.uploadMultipleFiles(['testData/Upload.jpg', 'testData/Upload1.jpg']);
 
-  await expect(await page.locator('input[Id="multipleFilesInput"]').evaluate((input: HTMLInputElement) => input.files?.length)).toBe(2);
+  await expect(await practicePage.multipleFileCount()).toBe(2);
 
-  await expect(await page.locator('//h2[text()="Static Web Table"]')).toBeVisible();
+  await expect(practicePage.staticWebTable()).toBeVisible();
 
   // Clear selected files
- await page.locator('input[Id="multipleFilesInput"]').setInputFiles([]);
-
- await expect(await page.locator('input[Id="multipleFilesInput"]').evaluate((input: HTMLInputElement) => input.files?.length)).toBe(0);
-
+  await practicePage.clearMultipleFiles();
+  await expect(await practicePage.multipleFileCount()).toBe(0);
 })

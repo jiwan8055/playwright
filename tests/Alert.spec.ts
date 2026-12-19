@@ -1,15 +1,12 @@
-import{test,expect} from '@playwright/test';
+import { test, expect } from '@playwright/test';
+import { PlaywrightPracticePage } from './pages/PlaywrightPracticePage';
 
 test('Alert', async ({ page }) => {
-    await page.goto('https://testautomationpractice.blogspot.com/p/playwrightpractice.html');
+  const practicePage = new PlaywrightPracticePage(page);
+  const response = 'Hello Playwright';
 
-    page.on('dialog', async diaLog => {
-        console.log(diaLog.message());
-        await diaLog.accept("Hello Playwright");
-    })
+  await practicePage.open();
+  await practicePage.acceptPrompt(response);
 
-    await page.click('button[onclick="myFunctionPrompt()"]');
-    await expect(page.getByText('Hello Playwright')).toBeVisible();
-    
-
-})
+  await expect(practicePage.promptResponse(response)).toBeVisible();
+});

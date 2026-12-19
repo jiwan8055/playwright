@@ -1,15 +1,13 @@
 import { test, expect } from '@playwright/test';
+import { OrangeHRMLoginPage } from './pages/OrangeHRMLoginPage';
 
-test('Locator Button',async({ page }) =>{
+test('Locator Button', async ({ page }) => {
+    const loginPage = new OrangeHRMLoginPage(page);
 
-    await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login');
-    await expect(page.getByAltText('company-branding')).toBeVisible();
+    await loginPage.open();
+    await expect(loginPage.getCompanyLogo()).toBeVisible();
 
-    await page.getByPlaceholder('Username').fill('Admin');
-    await page.getByPlaceholder('Password').fill('admin123');
+    await loginPage.login('Admin', 'admin123');
 
-    await page.getByRole('button', { type : "submit"}).click();
-
-    const name = await page.locator('//p[@class="oxd-userdropdown-name"]').textContent();
-    await expect(page.getByText("Admin")).toBeVisible();
-})
+    await expect(loginPage.userName).toHaveText('Admin');
+});
